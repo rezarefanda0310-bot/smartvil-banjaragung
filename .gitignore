@@ -1,0 +1,67 @@
+# =============================================
+# SMARTVIL — Next.js Project .gitignore
+# =============================================
+
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Next.js build output
+.next/
+out/
+
+# Environment variables — JANGAN pernah di-push ke GitHub
+.env
+.env.local
+.env.local.railway
+.env.development.local
+.env.test.local
+.env.production.local
+.env*.local
+
+# TypeScript build info
+*.tsbuildinfo
+next-env.d.ts
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# MySQL error log (dari instalasi lokal)
+*.err
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Vercel / deployment
+.vercel
+
+# Script sementara / debug (kalau masih ada)
+check-db.mjs
+check-residents.mjs
+check-citizen-data.mjs
+cleanup-residents.mjs
+export-schema.mjs
+setup-local.mjs
+seed-infografis.mjs
+create-admin.mjs
+read-docx.mjs
+migrate-profile-data.mjs
+
+# SQL schema files lokal (opsional — hapus baris ini kalau mau di-push)
+smartvil-schema.sql
+tidb-schema-import.sql

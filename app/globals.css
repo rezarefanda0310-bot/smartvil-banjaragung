@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #1b365d;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f0f4f9;
+  --color-secondary-foreground: #1b365d;
+  --color-accent: #c9971c;
+  --color-accent-foreground: #ffffff;
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+  --font-sans: var(--font-inter), 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), 'Fira Code', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* ── Rich text editor (TipTap) ── */
+.ProseMirror {
+  outline: none;
+}
+.ProseMirror p.is-editor-empty:first-child::before,
+.ProseMirror p:first-child.is-empty::before {
+  color: var(--color-muted-foreground);
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.ProseMirror h1 { font-size: 1.875rem; font-weight: 700; }
+.ProseMirror h2 { font-size: 1.5rem;   font-weight: 600; }
+.ProseMirror h3 { font-size: 1.25rem;  font-weight: 600; }
+.ProseMirror ul { list-style-type: disc;    padding-left: 1.5rem; }
+.ProseMirror ol { list-style-type: decimal; padding-left: 1.5rem; }
+.ProseMirror img { max-width: 100%; height: auto; border-radius: 0.375rem; }
+
+/* ── Rich text preview (berita editor preview + public detail) ── */
+.berita-preview,
+.berita-detail-content {
+  outline: none;
+}
+.berita-preview h1,
+.berita-detail-content h1 { font-size: 1.875rem; font-weight: 700; margin: 0.75em 0 0.5em; color: var(--color-foreground); }
+.berita-preview h2,
+.berita-detail-content h2 { font-size: 1.5rem;   font-weight: 600; margin: 0.75em 0 0.5em; color: var(--color-foreground); }
+.berita-preview h3,
+.berita-detail-content h3 { font-size: 1.25rem;  font-weight: 600; margin: 0.5em 0;        color: var(--color-foreground); }
+.berita-preview ul,
+.berita-detail-content ul { list-style-type: disc;    padding-left: 1.5rem; margin: 0.5em 0; }
+.berita-preview ol,
+.berita-detail-content ol { list-style-type: decimal; padding-left: 1.5rem; margin: 0.5em 0; }
+.berita-preview p         { margin: 0.5em 0; }
+.berita-detail-content p  { margin: 0.75em 0; line-height: 1.7; }
+.berita-preview img,
+.berita-detail-content img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 0.75em 0; }
+.berita-detail-content strong { font-weight: 600; }
+.berita-detail-content a      { color: var(--color-primary); text-decoration: underline; }
+
+/* ── Animasi tab Kelola Jenis Surat ── */
+/* Kartu masuk berurutan (stagger) sebagai isyarat "daftar dimuat",
+   bukan dekorasi loop. Sekali jalan, tidak mengulang. */
+@keyframes lt-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.lt-card {
+  animation: lt-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Stat cards stagger entrance */
+@keyframes stat-enter {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.layanan-stat-card {
+  animation: stat-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Modal slide-in */
+@keyframes modal-up {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.layanan-modal {
+  animation: modal-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Dashboard metric cards stagger */
+.dash-card {
+  animation: stat-enter 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── Interactive icon animations ── */
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes icon-wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+@keyframes count-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.dash-icon-box {
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .dash-icon-box {
+  animation: icon-float 0.6s ease-in-out;
+  box-shadow: 0 4px 16px rgb(27 54 93 / 0.15);
+}
+.dash-icon-box.wiggle:hover,
+.group:hover .dash-icon-box.wiggle {
+  animation: icon-wiggle 0.4s ease-in-out;
+}
+.group:hover .dash-count {
+  animation: count-pop 0.35s ease-out;
+}
+
+/* Pipeline stage hover lift */
+.pipe-stage {
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pipe-stage:hover {
+  transform: translateY(-1px);
+}
+
+/* Shine sweep on hover (cards) */
+.dash-shine {
+  position: relative;
+  overflow: hidden;
+}
+.dash-shine::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+.dash-shine:hover::after {
+  left: 120%;
+}
+
+/* Sidebar scrollbar — invisible but functional */
+.sidebar-scroll {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* IE/Edge */
+}
+.sidebar-scroll::-webkit-scrollbar {
+  display: none;                  /* Chrome/Safari/Opera */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-card, .layanan-stat-card, .layanan-modal, .dash-card { animation: none; }
+  .dash-icon-box, .pipe-stage { transition: none; }
+  .group:hover .dash-icon-box, .group:hover .dash-count { animation: none; }
+  .dash-shine::after { display: none; }
+}
+
+/* ── Accessibility Mode Overrides ── */
+html.a11y-text-lg {
+  font-size: 112.5%;
+}
+html.a11y-text-xl {
+  font-size: 125%;
+}
+html.a11y-high-contrast {
+  filter: contrast(135%);
+}
+html.a11y-high-contrast body {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+html.a11y-high-contrast p,
+html.a11y-high-contrast span,
+html.a11y-high-contrast h1,
+html.a11y-high-contrast h2,
+html.a11y-high-contrast h3,
+html.a11y-high-contrast h4,
+html.a11y-high-contrast label,
+html.a11y-high-contrast input,
+html.a11y-high-contrast textarea {
+  color: #ffffff !important;
+}
+html.a11y-high-contrast .bg-white,
+html.a11y-high-contrast .bg-slate-50,
+html.a11y-high-contrast .bg-slate-100 {
+  background-color: #121212 !important;
+  border-color: #ffffff !important;
+}
+html.a11y-dyslexic {
+  font-family: 'Comic Sans MS', 'Trebuchet MS', var(--font-sans) !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+  line-height: 1.8 !important;
+}
+html.a11y-reduce-motion *,
+html.a11y-reduce-motion *::before,
+html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+/* ── Print: cetak surat resmi ── */
+#printable-letter-container {
+  display: none;
+}
+
+@media print {
+  body > * {
+    display: none !important;
+  }
+  #printable-letter-container {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: white !important;
+    padding: 20mm 25mm 25mm 25mm !important;
+    font-family: Georgia, 'Times New Roman', serif !important;
+    font-size: 11pt !important;
+    line-height: 1.6 !important;
+    color: black !important;
+    z-index: 99999 !important;
+  }
+}
